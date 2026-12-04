@@ -1068,3 +1068,27 @@ main>section:nth-child(even)::before,.foot::before{-webkit-mask-image:var(--wave
 @media (max-width:700px){
   [data-mode="lakeside"] .doors{margin-top:clamp(9rem,46vw,13rem)}
 }
+/* ---------- Night lake = First light after dark: same painting, same boats, just dimmed ---------- */
+[data-mode="night"] .scene{background:#0E1530}
+[data-mode="night"] .scene img,[data-mode="night"] .scene__video:not(.scene__video--alt){mix-blend-mode:normal;filter:brightness(.46) saturate(.95) contrast(1.06) hue-rotate(-10deg)}
+[data-mode="night"] .scene img{opacity:1}
+[data-mode="night"] .scene__video:not(.scene__video--alt){display:block}
+[data-mode="night"] .scene.is-video :is(.boat,.swell,.scene__shimmer){display:none}
+[data-mode="night"] .boat__sail{fill:#B4B2C6}
+[data-mode="night"] .boat__sail--jib{fill:#9795AD}
+[data-mode="night"] .boat{opacity:1}
+[data-mode="night"] .swell{opacity:.16}
+[data-mode="night"] .swell--3{opacity:.22}
+[data-mode="night"] .quote__art{opacity:1;filter:brightness(.5) saturate(.95)}
+/* ---------- hero words stay readable on the painted sky ---------- */
+.hero__sub{font-weight:500}
+.hero__num{font-weight:600}
+:root:not([data-mode]) .hero__sub,[data-mode="lakeside"] .hero__sub{color:var(--ink)}
+:root:not([data-mode]) .hero :is(h1,.eyebrow,.hero__sub,.hero__num){text-shadow:0 0 2px rgba(248,241,227,.9),0 0 10px rgba(248,241,227,.95),0 0 28px rgba(248,241,227,.9)}
+[data-mode="lakeside"] .hero :is(h1,.eyebrow,.hero__sub,.hero__num){text-shadow:0 0 2px rgba(251,245,236,.9),0 0 10px rgba(251,245,236,.95),0 0 28px rgba(251,245,236,.9)}
+[data-mode="night"] .hero :is(h1,.eyebrow,.hero__sub,.hero__num){text-shadow:0 0 2px rgba(10,16,36,.9),0 0 12px rgba(10,16,36,.9),0 0 28px rgba(10,16,36,.8)}
+.hero__cta .btn--ghost:not(:hover){background:var(--paper)}
+[data-mode="night"] .hero__cta .btn--ghost:not(:hover){background:rgba(20,30,58,.9)}
+/* desktop lake loop is drawn from the unflipped painting */
+@media (min-width:701px){.scene__video:not(.scene__video--alt){transform:scaleX(-1)}}
+@media (max-width:700px){[data-mode="night"] .stars::before{left:70cqw;top:55cqh}}
