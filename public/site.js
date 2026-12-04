@@ -8,6 +8,15 @@
   menu.addEventListener('click',function(){var o=head.classList.toggle('is-open');menu.setAttribute('aria-expanded',o)});
   $$('.nav a').forEach(function(a){a.addEventListener('click',function(){head.classList.remove('is-open');menu.setAttribute('aria-expanded','false')})});
 
+  var setH=function(){document.documentElement.style.setProperty('--head-h',head.offsetHeight+'px')};
+  setH();addEventListener('resize',setH);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setH);
+
+  /* light / funky */
+  var mb=$('#modeBtn'),ml=$('#modeLabel'),root=document.documentElement;
+  var paint=function(){var f=root.dataset.mode==='funky';mb.setAttribute('aria-pressed',f);ml.textContent=f?'Light':'Funky';mb.setAttribute('aria-label',f?'Switch to light mode':'Switch to funky mode')};
+  mb.addEventListener('click',function(){var f=root.dataset.mode==='funky';if(f)delete root.dataset.mode;else root.dataset.mode='funky';try{localStorage.setItem('jhc-mode',f?'light':'funky')}catch(e){}paint();setH()});
+  paint();
+
   /* tabs */
   function pick(list,tab,focus){
     $$('[role=tab]',list).forEach(function(t){
