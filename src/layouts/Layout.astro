@@ -1,0 +1,23 @@
+---
+import '../styles/site.css';
+import i18n from '../data/i18n.json';
+const { title = 'The Johnson Health Center', description = 'Low-barrier, trauma-informed addiction care and primary care in Johnson and Burlington, Vermont.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&family=Jost:wght@500;600&family=Mukta:wght@400;600&display=swap" />
+  </head>
+  <body>
+    <slot />
+    <script is:inline define:vars={{ i18n }}>window.__I18N__ = i18n;</script>
+    <script is:inline src="/site.js"></script>
+  </body>
+</html>
