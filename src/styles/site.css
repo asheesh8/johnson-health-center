@@ -700,7 +700,7 @@ fieldset.field{border:0;margin:0;padding:0}
   .next__cta{justify-content:center}
 }
 /* header: keep the brand and nav apart on laptops */
-@media (min-width:701px) and (max-width:1560px){
+@media (min-width:701px){
   .look select{width:2.6rem;padding:0;color:transparent;text-indent:-99rem}
   .look select option{color:#26301F}
   .look .mode__dot{left:50%;margin-left:-.85rem}
@@ -1117,3 +1117,6 @@ main>section:nth-child(even)::before,.foot::before{-webkit-mask-image:var(--wave
 }
 .life__shot:nth-child(2) img,.life__shot:nth-child(2):hover img{transform:scale(1.5);transform-origin:42% 100%}
 [data-mode="fresh"] .hero__strip figure:nth-child(2) img{object-position:50% 78%;transform:scale(1.18);transform-origin:45% 70%}
+/* beliefs photo: sits inside the page with the leaf corners (the old rule had an invalid radius, so it rendered as a hard square) */
+.beliefs__art{margin-left:0}
+:root:not([data-mode]) .beliefs__art img,[data-mode="night"] .beliefs__art img{border-radius:clamp(2.5rem,6vw,5.5rem) .5rem clamp(2.5rem,6vw,5.5rem) .5rem;box-shadow:var(--shadow)}
