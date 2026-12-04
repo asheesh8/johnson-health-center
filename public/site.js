@@ -12,10 +12,9 @@
   setH();addEventListener('resize',setH);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setH);
 
   /* light / funky */
-  var mb=$('#modeBtn'),ml=$('#modeLabel'),root=document.documentElement;
-  var paint=function(){var f=root.dataset.mode==='funky';mb.setAttribute('aria-pressed',f);ml.textContent=f?'Light':'Funky';mb.setAttribute('aria-label',f?'Switch to light mode':'Switch to funky mode')};
-  mb.addEventListener('click',function(){var f=root.dataset.mode==='funky';if(f)delete root.dataset.mode;else root.dataset.mode='funky';try{localStorage.setItem('jhc-mode',f?'light':'funky')}catch(e){}paint();setH()});
-  paint();
+  var lk=$('#look'),root=document.documentElement,LOOKS=['light','sage','fresh','night','lakeside'];
+  if(lk){lk.value=LOOKS.indexOf(root.dataset.mode)>0?root.dataset.mode:'light';
+  lk.addEventListener('change',function(){var v=lk.value;if(v==='light')delete root.dataset.mode;else root.dataset.mode=v;try{localStorage.setItem('jhc-mode',v)}catch(e){}setH();setTimeout(setH,300)});}
 
   /* tabs */
   function pick(list,tab,focus){
@@ -36,9 +35,7 @@
       });
     });
   });
-  $$('[data-act]').forEach(function(a){a.addEventListener('click',function(){
-    var list=$('[data-tabs=act]'),t=$('[data-key="'+a.dataset.act+'"]',list);if(t)pick(list,t);
-  })});
+  (function(){var m=/[?&]tab=(\w+)/.exec(location.search),list=$('[data-tabs=act]');if(m&&list){var t=$('[data-key="'+m[1]+'"]',list);if(t)pick(list,t)}})();
 
   /* rails */
   $$('[data-rail]').forEach(function(r){

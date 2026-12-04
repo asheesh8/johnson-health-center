@@ -1,0 +1,75 @@
+<section class="sec tan" id="act">
+  <div class="wrap act">
+    <div class="act__intro">
+      <p class="eyebrow">Get involved</p>
+      <h2 class="display" data-i18n="s.act">Take the next step.</h2>
+      <p class="lede">Whether you need care or want to help someone else get it, start here. A real person answers.</p>
+      <div class="act__phone"><span>Call or text, Monday to Friday, 9 to 4</span><b>(802) 251-6209</b><span>Fax for records: (802) 251-7109</span></div>
+    </div>
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Ways to take part" data-tabs="act">
+        <button class="tab" role="tab" id="t-carereq" data-key="care" aria-controls="p-carereq" aria-selected="true" data-i18n="act.t1">Become a patient</button>
+        <button class="tab" role="tab" id="t-refer" data-key="refer" aria-controls="p-refer" aria-selected="false" tabindex="-1" data-i18n="act.t2">Refer a patient</button>
+        <button class="tab" role="tab" id="t-vol" data-key="volunteer" aria-controls="p-vol" aria-selected="false" tabindex="-1" data-i18n="act.t3">Volunteer</button>
+        <button class="tab" role="tab" id="t-give" data-key="give" aria-controls="p-give" aria-selected="false" tabindex="-1" data-i18n="act.t4">Donate</button>
+      </div>
+
+      <form class="form" role="tabpanel" id="p-carereq" aria-labelledby="t-carereq" data-done="Preview only: nothing was sent. On the live site this goes to the intake team over a secure, HIPAA-compliant form.">
+        <div class="form__intro"><h3>Ask us to call you</h3><p class="small">Leave only a name and a number. We call back, usually the same business day, and do the rest by phone.</p></div>
+        <div class="field"><label for="c-name">First name</label><input id="c-name" name="name" autocomplete="given-name" required></div>
+        <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <fieldset class="field field--full"><legend>I'm looking for</legend><div class="choices">
+          <label class="choice"><input type="radio" name="c-need" id="c-need1" checked><span>Addiction care</span></label>
+          <label class="choice"><input type="radio" name="c-need" id="c-need2"><span>Primary care</span></label>
+          <label class="choice"><input type="radio" name="c-need" id="c-need3"><span>Not sure yet</span></label></div></fieldset>
+        <fieldset class="field"><legend>Closest clinic</legend><div class="choices">
+          <label class="choice"><input type="radio" name="c-site" id="c-site1" checked><span>Johnson</span></label>
+          <label class="choice"><input type="radio" name="c-site" id="c-site2"><span>Burlington</span></label></div></fieldset>
+        <fieldset class="field"><legend>Voicemail</legend><div class="choices">
+          <label class="choice"><input type="checkbox" id="c-vm" checked><span>OK to leave a message</span></label></div></fieldset>
+        <div class="form__foot"><p class="small">In withdrawal or just had an overdose? Don't wait for a form. Text 802-251-6209 now.</p><button class="btn" type="submit">Request a call back</button></div>
+      </form>
+
+      <form class="form" role="tabpanel" id="p-refer" aria-labelledby="t-refer" hidden data-done="Preview only: nothing was sent. On the live site the referral team gets this and calls you back.">
+        <div class="form__intro"><h3>Refer someone to our care</h3><p class="small">For discharge planners, courts, shelters and providers. Please leave patient details out of this form. We will call you, and records can come by secure fax.</p></div>
+        <div class="field"><label for="r-name">Your name</label><input id="r-name" autocomplete="name" required></div>
+        <div class="field"><label for="r-org">Organization</label><input id="r-org" autocomplete="organization"></div>
+        <div class="field"><label for="r-phone">Phone</label><input id="r-phone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="r-email">Email</label><input id="r-email" type="email" autocomplete="email"></div>
+        <fieldset class="field field--full"><legend>Referring to</legend><div class="choices">
+          <label class="choice"><input type="radio" name="r-prog" id="r-prog1" checked><span>Addiction care</span></label>
+          <label class="choice"><input type="radio" name="r-prog" id="r-prog2"><span>Primary care</span></label>
+          <label class="choice"><input type="radio" name="r-prog" id="r-prog3"><span>Medical respite</span></label></div></fieldset>
+        <div class="form__foot"><p class="small">Secure fax for records: (802) 251-7109</p><button class="btn" type="submit">Send referral request</button></div>
+      </form>
+
+      <form class="form" role="tabpanel" id="p-vol" aria-labelledby="t-vol" hidden data-done="Preview only: nothing was sent. On the live site this lands in the staff dashboard.">
+        <div class="form__intro"><h3>Lend a hand</h3><p class="small">After the flood, patients and neighbors showed up with mops. We have never forgotten it. Tell us how you would like to help.</p></div>
+        <div class="field"><label for="v-name">Name</label><input id="v-name" autocomplete="name" required></div>
+        <div class="field"><label for="v-email">Email</label><input id="v-email" type="email" autocomplete="email" required></div>
+        <fieldset class="field field--full"><legend>I can help with</legend><div class="choices">
+          <label class="choice"><input type="checkbox" id="v-i1" checked><span>Overdose kits and outreach</span></label>
+          <label class="choice"><input type="checkbox" id="v-i2"><span>Welcoming people at the clinic</span></label>
+          <label class="choice"><input type="checkbox" id="v-i3"><span>Events and fundraising</span></label>
+          <label class="choice"><input type="checkbox" id="v-i4"><span>A professional skill</span></label></div></fieldset>
+        <div class="field field--full"><label for="v-note">Anything we should know? <span class="small">(optional)</span></label><textarea id="v-note"></textarea></div>
+        <div class="form__foot"><p class="small">We reply to every volunteer note.</p><button class="btn" type="submit">Send</button></div>
+      </form>
+
+      <form class="form" role="tabpanel" id="p-give" aria-labelledby="t-give" hidden data-done="Preview only: no payment was taken. On the live site this opens secure checkout.">
+        <div class="form__intro"><h3>Put help in someone's hands</h3><p class="small">The Johnson Health Center is a 501(c)(3) nonprofit, EIN 87-1980511. Gifts are tax-deductible.</p></div>
+        <fieldset class="field field--full"><legend>Amount</legend><div class="choices" id="amounts">
+          <label class="choice"><input type="radio" name="g-amt" id="g-10" value="10"><span>$10</span></label>
+          <label class="choice"><input type="radio" name="g-amt" id="g-25" value="25"><span>$25</span></label>
+          <label class="choice"><input type="radio" name="g-amt" id="g-50" value="50" checked><span>$50</span></label>
+          <label class="choice"><input type="radio" name="g-amt" id="g-100" value="100"><span>$100</span></label>
+          <label class="choice"><input type="radio" name="g-amt" id="g-250" value="250"><span>$250</span></label></div></fieldset>
+        <fieldset class="field field--full"><legend>How often</legend><div class="choices">
+          <label class="choice"><input type="radio" name="g-freq" id="g-once" checked><span>One time</span></label>
+          <label class="choice"><input type="radio" name="g-freq" id="g-month"><span>Every month</span></label></div></fieldset>
+        <div class="gift" aria-live="polite"><b id="giftLine">$50 is about 5 overdose reversal kits.</b><span class="small">Each kit costs us about $10 and goes out free, to anyone who asks.</span></div>
+        <div class="form__foot"><p class="small">Prefer a check? P.O. Box 636, Johnson, VT 05656</p><button class="btn btn--clay" type="submit">Continue to secure checkout</button></div>
+      </form>
+    </div>
+  </div>
+</section>

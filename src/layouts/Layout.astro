@@ -2,11 +2,12 @@
 import '../styles/site.css';
 import i18n from '../data/i18n.json';
 const { title = 'The Johnson Health Center', description = 'Low-barrier, trauma-informed addiction care and primary care in Johnson and Burlington, Vermont.' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <!doctype html>
 <html lang="en">
-  <script is:inline>try{var m=localStorage.getItem("jhc-mode");if(m==="funky")document.documentElement.dataset.mode="funky"}catch(e){}</script>
   <head>
+    <script is:inline>try{var m=localStorage.getItem("jhc-mode");if(m&&m!=="light"&&/^(sage|fresh|night|lakeside)$/.test(m))document.documentElement.dataset.mode=m}catch(e){}</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>{title}</title>
@@ -14,10 +15,93 @@ const { title = 'The Johnson Health Center', description = 'Low-barrier, trauma-
     <link rel="icon" href="/img/logo.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Jost:wght@500;600&family=Mukta:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Serif+Display&family=Cormorant+Garamond:wght@400;500;600&family=Lexend:wght@400;500;600&family=Jost:wght@500;600&family=Mukta:wght@400;600&display=swap" />
   </head>
   <body>
-    <slot />
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M3 21h18M14 12v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refer" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3 20c0-3 2.7-5 6-5 1.3 0 2.500.3 3.500.900M15 16h6m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hands" viewBox="0 0 24 24"><path d="M12 20s-7-4.300-7-9.500A3.500 3.500 0 0 1 12 8a3.500 3.500 0 0 1 7 2.500C19 15.700 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S10.500 3 8 3a2 2 0 0 0 0 4h4Zm0 0s1.500-4 4-4a2 2 0 0 1 0 4h-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.300" fill="currentColor"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6m0 9h18v3M3 12h11a4 4 0 0 1 4 4M7.500 10.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.700"/><path d="M3 12h18M12 3c3 3.200 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18" fill="none" stroke="currentColor" stroke-width="1.700"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="bar">
+  <div class="wrap bar__in">
+    <p data-i18n="bar.msg">Withdrawal symptoms or a recent overdose? Text <strong>802-251-6209</strong> and ask for an emergency call back.</p>
+    <span class="bar__911" data-i18n="bar.911">Medical emergency: call 911</span>
+  </div>
+</div>
+
+<header class="head" id="top">
+  <div class="wrap head__in">
+    <a class="brand" href="/" aria-label="The Johnson Health Center, home">
+      <img src="/img/logo.svg" alt="" width="56" height="56">
+      <span class="seal">The Johnson<br>Health Center</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/care/" aria-current={path === "/care" ? "page" : undefined} data-i18n="nav.care">Care</a>
+      <a href="/locations/" aria-current={path === "/locations" ? "page" : undefined} data-i18n="nav.where">Locations</a>
+      <a href="/story/" aria-current={path === "/story" ? "page" : undefined} data-i18n="nav.story">Our story</a>
+      <a href="/team/" aria-current={path === "/team" ? "page" : undefined} data-i18n="nav.team">Team</a>
+      <a href="/news/" aria-current={path === "/news" ? "page" : undefined} data-i18n="nav.news">News &amp; careers</a>
+    </nav>
+    <div class="head__tools">
+      <label class="lang"><span class="vh">Language</span>
+        <svg aria-hidden="true"><use href="#i-globe"/></svg>
+        <select id="lang" aria-label="Language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="ne">नेपाली</option>
+          <option value="so">Soomaali</option>
+        </select>
+      </label>
+      <label class="look"><span class="vh">Look</span><span class="mode__dot" aria-hidden="true"></span>
+        <select id="look" aria-label="Look">
+          <option value="light">First light</option>
+          <option value="sage">Sage house</option>
+          <option value="fresh">Fresh start</option>
+          <option value="night">Night lake</option>
+          <option value="lakeside">Lakeside</option>
+        </select>
+      </label>
+      <a class="btn btn--ghost btn--sm head__donate" href="/get-involved/?tab=give" data-i18n="nav.donate">Donate</a>
+      <a class="btn btn--sm head__call" href="tel:+18022516209"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="nav.call">Call for intake</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class={Astro.url.pathname === "/" ? "is-home" : "is-inner"}>
+<slot />
+</main>
+<footer class="foot dark">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <img src="/img/logo.svg" alt="The Johnson Health Center" width="104" height="104" loading="lazy">
+        <p>Low-barrier, trauma-informed addiction care and primary care for Vermonters. An independent 501(c)(3) nonprofit.</p>
+      </div>
+      <div><h2>Johnson</h2><p><b>221 Lower Main Street West</b><br>Johnson, VT 05656</p><p style="margin-top:.6rem">Mail: P.O. Box 636, Johnson, VT 05656</p></div>
+      <div><h2>Burlington</h2><p><b>117 Bank Street</b><br>Burlington, VT 05401</p><p style="margin-top:.6rem">Medical respite: King Street</p></div>
+      <div><h2>Reach us</h2><p><b>(802) 251-6209</b> call or text<br>(802) 251-7109 fax<br>contact@a3b.health</p><p style="margin-top:.6rem">In crisis? Call or text 988.</p></div>
+    </div>
+    <div class="foot__bottom"><span>© 2026 The Johnson Health Center · EIN 87-1980511</span><span>English · Español · Français · नेपाली · Soomaali</span></div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn" href="tel:+18022516209"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="dock.call">Call</span></a>
+  <a class="btn btn--ghost" href="sms:+18022516209"><svg aria-hidden="true"><use href="#i-msg"/></svg><span data-i18n="dock.text">Text for help</span></a>
     <script is:inline define:vars={{ i18n }}>window.__I18N__ = i18n;</script>
     <script is:inline src="/site.js"></script>
   </body>

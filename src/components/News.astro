@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
+const jobs = (await getCollection('jobs')).filter((j) => j.data.open);
+const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<section class="sec" id="news">
+  <div class="wrap duo">
+    <div>
+      <p class="eyebrow">Press</p>
+      <h2 class="display" data-i18n="s.news" style="margin-top:1rem">In the news</h2>
+      <ul class="press">
+        {news.map((n) => (
+          <li><a href={n.data.url} target="_blank" rel="noopener"><span class="press__src">{n.data.outlet}<time datetime={n.data.date.toISOString().slice(0, 10)}>{fmt(n.data.date)}</time></span><h3>{n.data.title}</h3><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        ))}
+      </ul>
+    </div>
+    <div id="careers">
+      <p class="eyebrow">Careers</p>
+      <h2 class="display" data-i18n="s.jobs" style="margin-top:1rem">Work with us</h2>
+      <div class="jobs">
+        {jobs.map((j) => (
+          <article class="job"><h3>{j.data.title}</h3><div class="job__meta"><span class="chip">{j.data.location}</span><span class="chip">{j.data.type}</span>{j.data.example && <span class="chip chip--new">Example</span>}</div></article>
+        ))}
+        {jobs.length === 0 && <p class="note">No openings right now. Check back soon, or send a note through the volunteer form.</p>}
+        {jobs.some((j) => j.data.example) && <p class="note">These are sample listings. Add, edit or close openings in src/content/jobs.</p>}
+      </div>
+    </div>
+  </div>
+</section>
