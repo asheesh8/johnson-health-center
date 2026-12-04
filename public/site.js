@@ -94,4 +94,18 @@
       setTimeout(function(){e.classList.toggle('rv',false);e.classList.toggle('in',false);e.style.setProperty('--rd','0ms')},1400)})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
     els.forEach(function(e){io.observe(e)});
   })();
+
+  /* animated paintings: only when motion is welcome and the painting is on screen */
+  (function(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var phone=matchMedia('(max-width: 700px)').matches;
+    $$('video[data-src-phone]').forEach(function(v){
+      var base=phone?v.dataset.srcPhone:v.dataset.srcDesktop;
+      if(!base||!v.parentElement.offsetParent)return;
+      var webm=v.canPlayType('video/webm; codecs="vp9"');
+      v.addEventListener('playing',function(){v.parentElement.classList.add('is-video')},{once:true});
+      v.src=base+(webm?'.webm':'.mp4');
+      var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+    });
+  })();
 })();

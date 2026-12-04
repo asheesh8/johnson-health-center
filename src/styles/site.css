@@ -1024,3 +1024,12 @@ main>section:nth-child(even)::before,.foot::before{-webkit-mask-image:var(--wave
   [data-mode="night"] .boat__refl{animation:refl 5s ease-in-out infinite alternate}
   @keyframes refl{from{opacity:.1;transform:scaleY(.85)}to{opacity:.24;transform:scaleY(1.1)}}
 }
+
+/* ---------- animated paintings (real loops from the artwork) ---------- */
+.scene__video,.quote__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.scene__video{z-index:1}
+.is-video>.scene__video,.is-video>.quote__video{opacity:1}
+[data-mode="night"] .scene__video{display:none}
+:root:not([data-mode="night"]) .scene.is-video :is(.boat,.birds,.scene__shimmer){display:none}
+.quote__video{transform:scaleX(-1);-webkit-mask:var(--wave-up) top/100% var(--wave-h) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2 * var(--wave-h) + 2px) no-repeat,var(--wave-cut) bottom/100% var(--wave-h) no-repeat;mask:var(--wave-up) top/100% var(--wave-h) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2 * var(--wave-h) + 2px) no-repeat,var(--wave-cut) bottom/100% var(--wave-h) no-repeat}
+[data-mode="night"] .quote__video{opacity:0!important}
