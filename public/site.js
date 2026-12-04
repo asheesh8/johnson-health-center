@@ -95,17 +95,20 @@
     els.forEach(function(e){io.observe(e)});
   })();
 
-  /* animated paintings: only when motion is welcome and the painting is on screen */
-  (function(){
+  /* animated paintings: only when motion is welcome and the painting is showing */
+  var startVideos=function(){
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     var phone=matchMedia('(max-width: 700px)').matches;
     $$('video[data-src-phone]').forEach(function(v){
       var base=phone?v.dataset.srcPhone:v.dataset.srcDesktop;
-      if(!base||!v.parentElement.offsetParent)return;
+      if(!base||v.dataset.on||!v.offsetParent)return;
+      v.dataset.on='1';
       var webm=v.canPlayType('video/webm; codecs="vp9"');
-      v.addEventListener('playing',function(){v.parentElement.classList.add('is-video')},{once:true});
+      v.addEventListener('playing',function(){v.parentElement.classList.add(v.dataset.flag||'is-video')},{once:true});
       v.src=base+(webm?'.webm':'.mp4');
       var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
     });
-  })();
+  };
+  startVideos();
+  if(lk)lk.addEventListener('change',function(){setTimeout(startVideos,60)});
 })();

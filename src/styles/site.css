@@ -1033,3 +1033,38 @@ main>section:nth-child(even)::before,.foot::before{-webkit-mask-image:var(--wave
 :root:not([data-mode="night"]) .scene.is-video :is(.boat,.birds,.scene__shimmer){display:none}
 .quote__video{transform:scaleX(-1);-webkit-mask:var(--wave-up) top/100% var(--wave-h) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2 * var(--wave-h) + 2px) no-repeat,var(--wave-cut) bottom/100% var(--wave-h) no-repeat;mask:var(--wave-up) top/100% var(--wave-h) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2 * var(--wave-h) + 2px) no-repeat,var(--wave-cut) bottom/100% var(--wave-h) no-repeat}
 [data-mode="night"] .quote__video{opacity:0!important}
+
+/* ---------- Maple hill (was Lakeside): the autumn road painting, warm maple palette ---------- */
+.scene__alt,.scene__video--alt{display:none}
+:root[data-mode="lakeside"]{
+  --paper:#FBF5EC; --cream:#F0DFCA; --cream-soft:#F6EBDB;
+  --ink:#3A2A22; --ink-soft:#6C584C;
+  --spruce:#5B3428; --spruce-2:#6F4335;
+  --fern:#9A4B35; --clay:#B5573F; --clay-deep:#8F3F2B;
+  --sage:#D9C29A; --sage-deep:#C9AE80; --mist:#F0DDD0; --butter:#F8D9A0;
+  --on-dark:#FBF1E2; --on-dark-soft:#E3CDB8;
+  --line:rgba(58,42,34,.16);
+  --shadow:0 16px 36px -24px rgba(58,42,34,.5);
+}
+[data-mode="lakeside"] .bar{background:#3A2A22}
+[data-mode="lakeside"] .head,[data-mode="lakeside"] .head.is-stuck,[data-mode="lakeside"] .head.is-open,[data-mode="lakeside"] .head.is-open .nav{background:#F0D9BD}
+[data-mode="lakeside"] .scene{background:#F6EBDB}
+[data-mode="lakeside"] .scene :is(.scene__stage,.boat,.birds,.scene__shimmer,.swell,.stars),[data-mode="lakeside"] .scene__video:not(.scene__video--alt){display:none}
+[data-mode="lakeside"] .scene__alt{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:1}
+[data-mode="lakeside"] .scene__video--alt{display:block}
+[data-mode="lakeside"] .scene.is-video-alt .scene__video--alt{opacity:1}
+[data-mode="lakeside"] .hero :is(h1,.eyebrow,.hero__sub,.hero__num){text-shadow:0 1px 16px rgba(251,245,236,.8)}
+[data-mode="lakeside"] .hero__in{padding-top:clamp(2rem,5vw,4.2rem)}
+[data-mode="lakeside"] .doors{margin-top:clamp(9rem,22vw,19rem)}
+[data-mode="lakeside"] .door--lead{background:var(--spruce)}
+[data-mode="lakeside"] .door:not(.door--lead) .door__ic{background:#F3CFA6}
+[data-mode="lakeside"] .vmap__county{fill:#6F4335;stroke:#5B3428}
+[data-mode="lakeside"] .vmap__county.is-home{fill:#A8683F}
+[data-mode="lakeside"] .vmap__county.is-lit{fill:#F8D9A0}
+[data-mode="lakeside"] .place{border-color:rgba(251,241,226,.2)}
+/* the quote band takes the lake so the page does not show the same painting twice */
+[data-mode="lakeside"] .quote__art{content:url(/img/art/lake-champlain-desktop.webp)}
+[data-mode="lakeside"] .quote__video{display:none}
+@media (max-width:700px){
+  [data-mode="lakeside"] .doors{margin-top:clamp(9rem,46vw,13rem)}
+}
