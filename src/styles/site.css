@@ -1092,3 +1092,28 @@ main>section:nth-child(even)::before,.foot::before{-webkit-mask-image:var(--wave
 /* desktop lake loop is drawn from the unflipped painting */
 @media (min-width:701px){.scene__video:not(.scene__video--alt){transform:scaleX(-1)}}
 @media (max-width:700px){[data-mode="night"] .stars::before{left:70cqw;top:55cqh}}
+/* ---------- Inside our doors: the clinic's own photos ---------- */
+.life{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(7rem,11vw,10.5rem);gap:clamp(.6rem,1.2vw,1rem)}
+.life__shot{position:relative;margin:0;overflow:hidden;border-radius:var(--leaf);box-shadow:var(--shadow);background:var(--cream)}
+.life__shot img{width:100%;height:100%;object-fit:cover;display:block}
+.life__shot figcaption{position:absolute;left:.7rem;bottom:.7rem;max-width:calc(100% - 1.4rem);background:var(--paper);color:var(--ink);font-size:.86rem;line-height:1.25;font-weight:500;padding:.35rem .7rem;border-radius:999px}
+.life__shot:nth-child(1){grid-column:span 5;grid-row:span 2}
+.life__shot:nth-child(2){grid-column:span 3;grid-row:span 3}
+.life__shot:nth-child(3){grid-column:span 4;grid-row:span 3}
+.life__shot:nth-child(4){grid-column:span 2;grid-row:span 2}
+.life__shot:nth-child(5){grid-column:span 3;grid-row:span 2}
+.life__shot:nth-child(6){grid-column:span 7;grid-row:span 1}
+.life__shot:nth-child(6) img{object-position:50% 22%}
+.life__shot:nth-child(4) figcaption{display:none}
+@media (prefers-reduced-motion:no-preference){.life__shot img{transition:transform .6s cubic-bezier(.3,.7,.2,1)}.life__shot:hover img{transform:scale(1.04)}}
+@media (max-width:700px){
+  .life{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:9.5rem;gap:.5rem}
+  .life__shot:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .life__shot:nth-child(1){grid-column:1/-1}
+  .life__shot:nth-child(2),.life__shot:nth-child(3){grid-row:span 2}
+  .life__shot:nth-child(6){grid-column:1/-1}
+  .life__shot:nth-child(4) figcaption{display:block}
+  .life__shot figcaption{font-size:.74rem;left:.45rem;bottom:.45rem;padding:.28rem .55rem}
+}
+.life__shot:nth-child(2) img,.life__shot:nth-child(2):hover img{transform:scale(1.5);transform-origin:42% 100%}
+[data-mode="fresh"] .hero__strip figure:nth-child(2) img{object-position:50% 78%;transform:scale(1.18);transform-origin:45% 70%}
