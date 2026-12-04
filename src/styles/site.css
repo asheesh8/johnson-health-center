@@ -42,6 +42,7 @@ html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:var(--step-0);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img,svg{display:block;max-width:100%}
 img{height:auto}
+[hidden]{display:none!important}
 a{color:inherit}
 h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -386,4 +387,22 @@ fieldset.field{border:0;margin:0;padding:0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
+}
+
+/* phone: keep the page short */
+@media (max-width:700px){
+  .sec{padding-block:3rem}
+  .sec--after-hero{padding-top:5.5rem}
+  .sec__head{margin-bottom:1.4rem}
+  .creed li{padding:.7rem 0;font-size:1.1rem}
+  .beliefs__copy>.small,.founder blockquote,.panel__copy>.small,.story__art{display:none}
+  .vmap{max-height:17rem}
+  .where>div:first-child{order:2}
+  .place{padding:.8rem .9rem}
+  .place p+p{display:none}
+  .chapter{padding:1rem 1rem 1.1rem}
+  .stats{margin-top:1.5rem;gap:1rem 1.2rem}
+  .founders{gap:.9rem;margin-bottom:1rem}
+  .quote__in{padding-block:2.4rem}
+  .press li:nth-child(n+4){display:none}
 }
