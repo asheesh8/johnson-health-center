@@ -1,0 +1,25 @@
+---
+const cards = [
+  { href: '/care/', img: '/img/care.webp', t: 'Care', d: 'Addiction care, primary care and medical respite.' },
+  { href: '/locations/', img: '/img/art/church-street-desktop.webp', t: 'Locations', d: 'Johnson and Burlington, one phone number.' },
+  { href: '/story/', img: '/img/fb/flood.webp', t: 'Our story', d: 'Built by hand. Rebuilt after the flood.' },
+  { href: '/team/', img: '/img/fb/wall.webp', t: 'Team', d: 'The people who pick up when you call.' },
+  { href: '/news/', img: '/img/fb/rocks-sign.webp', t: 'News & careers', d: 'Press, updates and open roles.' },
+];
+---
+<section class="sec tan" id="explore">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="eyebrow">Find your way</p>
+      <h2 class="display">Come on in.</h2>
+    </div>
+    <div class="explore">
+      {cards.map((c) => (
+        <a class="xcard" href={c.href}>
+          <img src={c.img} alt="" loading="lazy" />
+          <span class="xcard__body"><b>{c.t}</b><span>{c.d}</span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

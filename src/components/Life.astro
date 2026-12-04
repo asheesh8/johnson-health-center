@@ -1,0 +1,26 @@
+---
+const shots = [
+  { img: '/img/fb/wall.webp', alt: 'The waiting area: a stone wall strung with paper suns and flowers above a coffee and snack table.', cap: 'The waiting room, decorated by hand' },
+  { img: '/img/fb/rocks-hand.webp', alt: 'A hand holding a painted rock that reads "One day at a time" under a sun.', cap: 'One day at a time' },
+  { img: '/img/fb/vending-front.webp', alt: 'A white vending machine on the clinic porch that gives out free naloxone.', cap: 'Free naloxone on the porch, day and night' },
+  { img: '/img/fb/garden-1.webp', alt: 'Squash and bean plants growing in a raised bed beside the clinic.', cap: 'The garden beside the clinic' },
+  { img: '/img/fb/hearts.webp', alt: 'Red and white paper hearts arranged in a heart shape on the stone wall.', cap: 'Notes from the people we serve' },
+  { img: '/img/fb/rocks-sign.webp', alt: 'A hand-lettered Recovery Rocks poster above a table of painted stones.', cap: 'Recovery rocks' },
+];
+---
+<section class="sec" id="life">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="eyebrow">Inside our doors</p>
+      <h2 class="display">Small things, made with care.</h2>
+    </div>
+    <div class="life">
+      {shots.map((s) => (
+        <figure class="life__shot rv">
+          <img src={s.img} alt={s.alt} loading="lazy" />
+          <figcaption>{s.cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
