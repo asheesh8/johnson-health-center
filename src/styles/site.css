@@ -852,3 +852,95 @@ fieldset.field{border:0;margin:0;padding:0}
 }
 [data-mode="fresh"] .hero__strip figure:nth-child(1)::before{right:0;left:auto;border-radius:0 0 0 1.4rem}
 [data-mode="fresh"] .hero__strip figure:nth-child(3)::before{left:0;right:auto;border-radius:0 0 1.4rem 0}
+
+/* ---------- living lake: the painting sits on a stage so boats can sail its water ---------- */
+.scene{container-type:size}
+.scene>*{--sw:max(100cqw,233.24cqh);--sh:calc(var(--sw) / 2.3324);--sx:.5}
+.scene__stage{position:absolute;bottom:0;width:var(--sw);height:var(--sh);left:calc((100cqw - var(--sw)) * var(--sx))}
+.scene .scene__stage img{width:100%;height:100%;object-fit:fill;animation:none;transform:scaleX(-1)}
+[data-mode="lakeside"] .scene .scene__stage img{transform:none}
+@media (max-width:900px){.scene>*{--sx:.8}.scene .scene__stage img{transform:none}}
+@media (max-width:700px){.scene>*{--sx:.62}}
+.scene__shimmer{display:block;position:absolute;left:0;right:0;bottom:0;height:calc(var(--sh) * .25);z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 18px,rgba(255,255,255,.5) 26px,rgba(255,255,255,0) 40px,rgba(255,255,255,0) 84px);-webkit-mask-image:repeating-linear-gradient(transparent 0 5px,#000 6px 8px,transparent 9px 16px);mask-image:repeating-linear-gradient(transparent 0 5px,#000 6px 8px,transparent 9px 16px);filter:blur(1.2px);mix-blend-mode:soft-light;opacity:.9}
+.boat{position:absolute;z-index:1;left:0;overflow:visible;pointer-events:none;width:calc(var(--sh) * var(--bs));bottom:calc(var(--sh) * var(--by));transform:translateX(var(--bx))}
+.boat--far{--bs:.022;--by:.243;--bx:22cqw;opacity:.8}
+.boat--mid{--bs:.04;--by:.205;--bx:68cqw}
+.boat--near{--bs:.062;--by:.15;--bx:40cqw}
+.boat__sail{fill:#FBF4E6}
+.boat__sail--jib{fill:#F3DFCF}
+.boat__mast{stroke:#6B5148;stroke-width:1.4;fill:none}
+.boat__hull{fill:#A26158}
+.boat--mid .boat__hull{fill:#4F6A45}
+.boat__lamp{fill:none}
+.boat__refl{opacity:.22;fill:#FBF4E6;filter:blur(1.2px)}
+.birds{position:absolute;z-index:1;top:calc(100cqh - var(--sh) * .78);left:0;width:calc(var(--sh) * .1);fill:none;stroke:#5B5670;stroke-width:1.6;stroke-linecap:round;opacity:.55;transform:translateX(70cqw)}
+[data-mode="night"] .boat__sail{fill:#2A3558}
+[data-mode="night"] .boat__sail--jib{fill:#232D4D}
+[data-mode="night"] .boat__hull,[data-mode="night"] .boat--mid .boat__hull{fill:#141C36}
+[data-mode="night"] .boat__mast{stroke:#141C36}
+[data-mode="night"] .boat__lamp{fill:#FFE9A8;filter:drop-shadow(0 0 4px #FFD977)}
+[data-mode="night"] .boat__refl{fill:#FFE9A8;opacity:.18}
+[data-mode="night"] .birds{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .scene__shimmer{animation:lake-shimmer 7s linear infinite}
+  @keyframes lake-shimmer{from{background-position:0 0}to{background-position:168px 0}}
+  .boat--far{animation:sail-r 120s linear infinite;animation-delay:-30s}
+  .boat--mid{animation:sail-l 85s linear infinite;animation-delay:-20s}
+  .boat--near{animation:sail-r 60s linear infinite;animation-delay:-22s}
+  @keyframes sail-r{from{transform:translateX(-12cqw)}to{transform:translateX(108cqw)}}
+  @keyframes sail-l{from{transform:translateX(108cqw) scaleX(-1)}to{transform:translateX(-12cqw) scaleX(-1)}}
+  .boat__top{transform-origin:30px 56px;animation:bob 4.5s ease-in-out infinite alternate}
+  .boat--mid .boat__top{animation-duration:5.5s}
+  @keyframes bob{from{transform:rotate(-2.5deg) translateY(.6px)}to{transform:rotate(2.5deg) translateY(-.6px)}}
+  .birds{animation:fly 48s linear infinite;animation-delay:-12s}
+  @keyframes fly{from{transform:translate(-14cqw,10px)}50%{transform:translate(48cqw,-14px)}to{transform:translate(112cqw,6px)}}
+  .birds path{animation:flap 1.1s ease-in-out infinite alternate}
+  @keyframes flap{from{d:path("M4 22 q8 -10 16 0 q8 -10 16 0")}to{d:path("M4 20 q8 -3 16 0 q8 -3 16 0")}}
+  .birds path:nth-child(2){animation-name:flap2}
+  @keyframes flap2{from{d:path("M52 10 q6 -8 12 0 q6 -8 12 0")}to{d:path("M52 9 q6 -2 12 0 q6 -2 12 0")}}
+  .birds path:nth-child(3){animation-name:flap3}
+  @keyframes flap3{from{d:path("M84 28 q5 -7 10 0 q5 -7 10 0")}to{d:path("M84 27 q5 -2 10 0 q5 -2 10 0")}}
+}
+
+/* ---------- liveness everywhere ---------- */
+.stars{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(22px)}
+  .rv.in{opacity:1;transform:none;transition:opacity .7s ease var(--rd,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--rd,0ms)}
+  .beliefs__art.rv,.panel__art.rv{transform:translateY(22px) scale(.97)}
+  .look .mode__dot{animation:dot-turn 14s linear infinite}
+  @keyframes dot-turn{to{transform:rotate(360deg)}}
+  .door__ic,.xcard img,.place__art{transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+  .door:hover .door__ic{transform:rotate(-8deg) scale(1.08)}
+  .xcard:hover img{transform:scale(1.05)}
+  .place:hover .place__art{transform:scale(1.06) rotate(-2deg)}
+  .btn svg{transition:transform .3s}
+  .btn:hover svg{transform:translateX(2px) rotate(-6deg)}
+  .eyebrow::before{animation:leaf-sway 5s ease-in-out infinite alternate}
+  @keyframes leaf-sway{from{transform:rotate(-12deg)}to{transform:rotate(18deg) scale(1.15)}}
+  .display em::before{animation:mark-in 1s cubic-bezier(.2,.7,.2,1) .3s both}
+  @keyframes mark-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .hero__copy>*{animation:rise-in .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero__copy>:nth-child(2){animation-delay:.08s}
+  .hero__copy>:nth-child(3){animation-delay:.18s}
+  .hero__copy>:nth-child(4){animation-delay:.28s}
+  .doors .door{animation:rise-in .9s cubic-bezier(.2,.7,.2,1) backwards}
+  .doors .door:nth-child(1){animation-delay:.35s}
+  .doors .door:nth-child(2){animation-delay:.43s}
+  .doors .door:nth-child(3){animation-delay:.51s}
+  .doors .door:nth-child(4){animation-delay:.59s}
+  @keyframes rise-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  /* Fresh start: photo cards float */
+  [data-mode="fresh"] .hero__strip figure{animation:float-a 7s ease-in-out infinite alternate}
+  [data-mode="fresh"] .hero__strip figure:nth-child(2){animation-duration:9s;animation-direction:alternate-reverse}
+  [data-mode="fresh"] .hero__strip figure:nth-child(3){animation-duration:8s;animation-delay:-3s}
+  @keyframes float-a{from{transform:translateY(-6px) rotate(-.6deg)}to{transform:translateY(7px) rotate(.6deg)}}
+  /* Sage house: photo and card breathe */
+  [data-mode="sage"] .hero__blob img{animation:blob-morph 16s ease-in-out infinite alternate}
+  @keyframes blob-morph{from{border-radius:46% 54% 30% 70% / 58% 34% 66% 42%}to{border-radius:58% 42% 44% 56% / 44% 52% 48% 56%}}
+  [data-mode="sage"] .hero__badge{animation:float-a 6s ease-in-out infinite alternate}
+  /* Night lake: stars */
+  [data-mode="night"] .stars{display:block;position:absolute;z-index:1;top:8%;left:6%;width:2px;height:2px;border-radius:50%;background:#FFF6D6;box-shadow:12cqw 4cqh #FFF6D6,24cqw 14cqh #fff,37cqw 2cqh #FFE9A8,49cqw 18cqh #fff,58cqw 7cqh #FFF6D6,69cqw 21cqh #fff,78cqw 3cqh #FFE9A8,86cqw 12cqh #fff,6cqw 24cqh #fff,31cqw 27cqh #FFF6D6,64cqw 30cqh #fff,90cqw 26cqh #FFE9A8;animation:twinkle 3.2s ease-in-out infinite alternate}
+  [data-mode="night"] .stars::after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;top:6cqh;left:18cqw;box-shadow:26cqw 8cqh #fff,44cqw -2cqh #FFE9A8,61cqw 12cqh #fff,74cqw 2cqh #fff,3cqw 16cqh #FFE9A8;animation:twinkle 2.3s ease-in-out infinite alternate-reverse}
+  @keyframes twinkle{from{opacity:.25}to{opacity:1}}
+}
