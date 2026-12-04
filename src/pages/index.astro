@@ -20,6 +20,8 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
     <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6m0 9h18v3M3 12h11a4 4 0 0 1 4 4M7.500 10.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.700"/><path d="M3 12h18M12 3c3 3.200 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18" fill="none" stroke="currentColor" stroke-width="1.700"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <clipPath id="blob-a" clipPathUnits="objectBoundingBox"><path d="M.07 .56C.01 .29 .2 .07 .44 .1C.61 .12 .7 .02 .85 .03C.94 .04 1 .1 1 .2V.8C.93 .88 .82 .82 .7 .87C.55 .95 .4 1 .26 .96C.13 .92 .09 .76 .07 .56Z"/></clipPath>
+    <clipPath id="blob-b" clipPathUnits="objectBoundingBox"><path d="M.93 .56C.99 .29 .8 .07 .56 .1C.39 .12 .3 .02 .15 .03C.06 .04 0 .1 0 .2V.8C.07 .88 .18 .82 .3 .87C.45 .95 .6 1 .74 .96C.87 .92 .91 .76 .93 .56Z"/></clipPath>
   </defs>
 </svg>
 
@@ -31,7 +33,7 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
 </div>
 
 <header class="head" id="top">
-  <div class="wrap head__in">
+  <div class="wrap"><div class="head__in">
     <a class="brand" href="#top" aria-label="The Johnson Health Center, home">
       <img src="/img/logo.svg" alt="" width="56" height="56">
       <span class="seal">The Johnson<br>Health Center</span>
@@ -59,13 +61,14 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
       <a class="btn btn--sm head__call" href="tel:+18022516209"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="nav.call">Call for intake</span></a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
-  </div>
+  </div></div>
 </header>
 
 <main>
 <section class="hero">
   <div class="scene"><img src="/img/art/lake-champlain-desktop.webp" alt="" width="2400" height="1029" fetchpriority="high" /></div>
   <div class="wrap hero__in">
+    <div class="hero__grid">
     <div class="hero__copy">
       <p class="eyebrow" data-i18n="hero.eyebrow">Johnson &amp; Burlington, Vermont</p>
       <h1 class="display" data-i18n="hero.h1">The most important voice in your care is <em>yours.</em></h1>
@@ -76,29 +79,53 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
         <span class="hero__num">(802) 251-6209</span>
       </div>
     </div>
+    <figure class="hero__art" aria-hidden="true">
+      <span class="hero__wash"></span>
+      <img src="/img/art/lake-champlain-tablet.webp" alt="" width="2336" height="1744" fetchpriority="high" />
+    </figure>
+    </div>
     <div class="doors">
       <a class="door door--lead" href="#act" data-act="care">
-        <span class="door__ic"><svg aria-hidden="true"><use href="#i-door"/></svg></span>
-        <h2><span data-i18n="door1.t">I need care</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></h2>
-        <p data-i18n="door1.d">Start addiction care or primary care. Walk in at our Burlington clinic.</p>
+        <img class="door__img" src="/img/care.webp" width="667" height="1000" alt="" loading="lazy" />
+        <span class="door__body">
+          <span class="door__ic"><svg aria-hidden="true"><use href="#i-door"/></svg></span>
+          <h2><span data-i18n="door1.t">I need care</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></h2>
+          <p data-i18n="door1.d">Start addiction care or primary care. Walk in at our Burlington clinic.</p>
+        </span>
       </a>
       <a class="door" href="#act" data-act="refer">
-        <span class="door__ic"><svg aria-hidden="true"><use href="#i-refer"/></svg></span>
-        <h2><span data-i18n="door2.t">Refer a patient</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></h2>
-        <p data-i18n="door2.d">For hospitals, courts, shelters and fellow providers.</p>
+        <img class="door__img" src="/img/medical.webp" width="1300" height="868" alt="" loading="lazy" />
+        <span class="door__body">
+          <span class="door__ic"><svg aria-hidden="true"><use href="#i-refer"/></svg></span>
+          <h2><span data-i18n="door2.t">Refer a patient</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></h2>
+          <p data-i18n="door2.d">For hospitals, courts, shelters and fellow providers.</p>
+        </span>
       </a>
       <a class="door" href="#act" data-act="volunteer">
-        <span class="door__ic"><svg aria-hidden="true"><use href="#i-hands"/></svg></span>
-        <h2><span data-i18n="door3.t">Volunteer</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></h2>
-        <p data-i18n="door3.d">Give your time at the clinic or out in the community.</p>
+        <img class="door__img" src="/img/hands.webp" width="1700" height="1135" alt="" loading="lazy" />
+        <span class="door__body">
+          <span class="door__ic"><svg aria-hidden="true"><use href="#i-hands"/></svg></span>
+          <h2><span data-i18n="door3.t">Volunteer</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></h2>
+          <p data-i18n="door3.d">Give your time at the clinic or out in the community.</p>
+        </span>
       </a>
       <a class="door" href="#act" data-act="give">
-        <span class="door__ic"><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
-        <h2><span data-i18n="door4.t">Donate</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></h2>
-        <p data-i18n="door4.d">$10 puts an overdose reversal kit in someone's hands.</p>
+        <img class="door__img" src="/img/naloxone.webp" width="600" height="800" alt="" loading="lazy" />
+        <span class="door__body">
+          <span class="door__ic"><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
+          <h2><span data-i18n="door4.t">Donate</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></h2>
+          <p data-i18n="door4.d">$10 puts an overdose reversal kit in someone's hands.</p>
+        </span>
       </a>
     </div>
   </div>
+</section>
+
+<section class="partners" aria-label="Partners">
+  <div class="wrap"><div class="partners__pill">
+    <span class="partners__label">Working alongside</span>
+    <div class="partners__track"><ul><li>Jenna's Promise</li><li>Vermonters for Criminal Justice Reform</li><li>Champlain Housing Trust</li><li>UVM Health Home Health &amp; Hospice</li><li>Vermont State University</li></ul><ul aria-hidden="true"><li>Jenna's Promise</li><li>Vermonters for Criminal Justice Reform</li><li>Champlain Housing Trust</li><li>UVM Health Home Health &amp; Hospice</li><li>Vermont State University</li></ul></div>
+  </div></div>
 </section>
 
 <section class="sec sec--after-hero" id="beliefs">
